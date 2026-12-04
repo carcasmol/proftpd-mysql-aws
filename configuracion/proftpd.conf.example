@@ -1,0 +1,49 @@
+# Configuración de ejemplo de ProFTPD
+
+Include /etc/proftpd/modules.conf
+
+ServerName "Servidor FTP AWS - ProFTPD"
+ServerType standalone
+DefaultServer on
+
+Port 21
+UseIPv6 off
+
+User ftpuser
+Group ftpgroup
+
+MaxInstances 30
+MaxLoginAttempts 3
+TimeoutIdle 600
+Umask 022
+
+DefaultRoot ~
+RequireValidShell off
+CreateHome on 755 dirmode 755
+
+AuthOrder mod_sql.c mod_auth_unix.c
+
+PassivePorts 49152 65534
+
+SystemLog /var/log/proftpd/proftpd.log
+TransferLog /var/log/proftpd/xferlog
+
+DisplayConnect /etc/proftpd/welcome.txt
+
+Include /etc/proftpd/sql.conf
+Include /etc/proftpd/tls.conf
+
+# Acceso anónimo de solo lectura
+<Anonymous /srv/ftp/anonymous>
+    User ftp
+    Group nogroup
+
+    UserAlias anonymous ftp
+    RequireValidShell off
+
+    <Directory *>
+        <Limit WRITE>
+            DenyAll
+        </Limit>
+    </Directory>
+</Anonymous>
