@@ -75,4 +75,4 @@ La prueba de conexión FTPS desde una red externa quedó pendiente debido a las 
 
 ## Autor
 
-Proyecto realizado como práctica del ciclo formativo de Administración de Sistemas Informáticos en Red (ASIR).
+Proyecto realizado como práctica del ciclo formativo de Administración de Sistemas Informáticos en Red (ASIR) de Carlos Javier Casañy Molina.
