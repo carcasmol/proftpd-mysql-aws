@@ -1,0 +1,20 @@
+# Configuración de conexión con MariaDB para ProFTPD
+
+<IfModule mod_sql.c>
+    SQLEngine on
+    SQLBackend mysql
+    SQLAuthenticate users
+    SQLAuthTypes Crypt
+
+    # Sustituir por la contraseña real en el servidor
+    SQLConnectInfo ftpdb@172.31.47.72:3306 proftpd CONTRASEÑA_DE_BASE_DE_DATOS
+
+    SQLUserInfo ftpusers userid passwd uid gid homedir shell
+    SQLUserWhereClause "enabled = 1"
+    SQLMinID 1000
+
+    SQLLogFile /var/log/proftpd/sql.log
+
+    SQLNamedQuery updatecount UPDATE "login_count = login_count + 1, last_login = NOW() WHERE userid = '%u'" ftpusers
+    SQLLog PASS updatecount
+</IfModule>
