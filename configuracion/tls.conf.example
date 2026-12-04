@@ -1,0 +1,12 @@
+# Configuración de FTPS mediante TLS
+
+<IfModule mod_tls.c>
+    TLSEngine on
+
+    TLSLog /var/log/proftpd/tls.log
+
+    TLSRSACertificateFile /etc/proftpd/ssl/proftpd.crt
+    TLSRSACertificateKeyFile /etc/proftpd/ssl/proftpd.key
+
+    TLSRequired on
+</IfModule>
