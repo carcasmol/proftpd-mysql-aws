@@ -36,7 +36,8 @@ proftpd-mysql-aws/
 │   └── pruebas.md
 ├── configuracion/
 │   ├── proftpd.conf.example
-│   └── sql.conf.example
+│   ├── sql.conf.example
+│   └── tls.conf.example
 └── sql/
     ├── crear_tabla.sql
     └── insertar_usuario_ejemplo.sql
